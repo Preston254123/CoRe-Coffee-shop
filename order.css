@@ -1,0 +1,79 @@
+/* order.css - Order Page Specific Styles */
+
+/* Animation for menu items */
+.menu-item {
+    transition: all 0.3s ease;
+    will-change: transform;
+}
+
+/* Cart item hover effects */
+.cart-item:hover {
+    background-color: rgba(139, 114, 89, 0.05);
+    transform: translateX(2px);
+}
+
+/* Scrollbar styling for cart items */
+#order-cart-items {
+    scrollbar-width: thin;
+    scrollbar-color: #C4B19E #F5F1E9;
+}
+
+#order-cart-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+#order-cart-items::-webkit-scrollbar-track {
+    background: #F5F1E9;
+    border-radius: 3px;
+}
+
+#order-cart-items::-webkit-scrollbar-thumb {
+    background-color: #C4B19E;
+    border-radius: 3px;
+}
+
+/* Button animations */
+.add-to-cart {
+    transition: all 0.2s ease;
+    will-change: transform, opacity;
+}
+
+/* Menu filter active state */
+.menu-filter.active {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Image hover effect */
+.menu-item img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.45, 0.45, 0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .menu-item {
+        margin-bottom: 1.5rem;
+    }
+    
+    #order-summary {
+        padding-bottom: 2rem;
+    }
+}
+
+/* Checkout modal transitions */
+#checkout-step-1, #checkout-step-2 {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Input focus states */
+input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 0 2px rgba(212, 167, 98, 0.3);
+}
+
+/* Quantity buttons */
+.quantity-update {
+    transition: all 0.2s ease;
+}
+
+.quantity-update:hover {
+    background-color: rgba(139, 114, 89, 0.1);
+}

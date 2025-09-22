@@ -1,0 +1,351 @@
+/* ===== Base Styles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #F5F1E9;
+    --light-cream: #FFFFFF;
+    --brown: #8B7259;
+    --light-brown: #C4B19E;
+    --dark-brown: #5D4037;
+    --espresso: #3A2C21;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-brown);
+    background-color: var(--cream);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--dark-brown);
+}
+
+/* ===== Navigation ===== */
+nav {
+    transition: var(--transition);
+}
+
+nav.scrolled {
+    background-color: rgba(245, 241, 233, 0.98) !important;
+    box-shadow: 0 2px 20px rgba(93, 64, 55, 0.1);
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== Menu Items ===== */
+.menu-item {
+    transition: var(--transition);
+    border-radius: 1rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.menu-item:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 15px 30px rgba(139, 114, 89, 0.15);
+}
+
+.menu-item img {
+    transition: transform 0.7s ease;
+}
+
+.menu-item:hover img {
+    transform: scale(1.1);
+}
+
+/* ===== Filter Buttons ===== */
+.order-menu-filter {
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    font-weight: 500;
+}
+
+.order-menu-filter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--brown);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: 9999px;
+}
+
+.order-menu-filter:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.order-menu-filter.active {
+    background: var(--brown);
+    color: var(--cream);
+    box-shadow: 0 4px 10px rgba(139, 114, 89, 0.3);
+}
+
+.order-menu-filter.active:hover::before {
+    transform: scaleX(0);
+}
+
+/* ===== Cart ===== */
+#order-cart-items {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brown) var(--cream);
+}
+
+#order-cart-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+#order-cart-items::-webkit-scrollbar-track {
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+#order-cart-items::-webkit-scrollbar-thumb {
+    background-color: var(--brown);
+    border-radius: 10px;
+}
+
+.cart-item {
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(139, 114, 89, 0.1);
+}
+
+.cart-item:hover {
+    background: rgba(245, 241, 233, 0.5);
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--dark-brown) 100%);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--dark-brown) 0%, var(--brown) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+.btn-outline {
+    border: 2px solid var(--brown);
+    transition: var(--transition);
+}
+
+.btn-outline:hover {
+    background: var(--brown);
+    color: var(--cream);
+}
+
+/* ===== Form Elements ===== */
+.form-input {
+    transition: var(--transition);
+    border: 1px solid var(--light-brown);
+}
+
+.form-input:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 3px rgba(139, 114, 89, 0.2);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-bounce {
+    animation: bounce 1.5s infinite;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: linear-gradient(135deg, var(--espresso) 0%, #2e231b 100%);
+}
+
+.footer-link {
+    position: relative;
+}
+
+.footer-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--cream);
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+    width: 100%;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 90vh;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+    
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--brown);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-brown);
+}
+
+/* ===== Utility Classes ===== */
+.transition-all {
+    transition: var(--transition);
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px rgba(93, 64, 55, 0.1);
+}
+
+.shadow-xl {
+    box-shadow: 0 15px 35px rgba(93, 64, 55, 0.15);
+}
+
+.rounded-xl {
+    border-radius: 1rem;
+}
+
+.rounded-2xl {
+    border-radius: 1.5rem;
+}
